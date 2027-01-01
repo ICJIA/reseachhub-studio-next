@@ -29,6 +29,7 @@
       <div
         id="preview"
         ref="myPreview"
+        class="cleaned-html"
         @scroll="syncScrollPreview"
         v-html="compiledMarkdown"
       ></div>
@@ -39,6 +40,7 @@
 <script>
 import { mdiOpenInNew } from '@mdi/js'
 import { initTexmath } from 'researchhub-lib/src/utils/texmath'
+import cleanHtml from '@/utils/cleanHtml'
 
 const mdOpts = {
   html: true,
@@ -87,7 +89,7 @@ export default {
   },
   computed: {
     compiledMarkdown() {
-      return md.render(this.markdown)
+      return cleanHtml(md.render(this.markdown))
     },
     editor() {
       return this.$refs.myEditor.$el.querySelector('#editor')

@@ -62,6 +62,15 @@ export default [
     },
   },
   {
+    path: '/preview/:contentType(apps|articles|datasets)/:id([A-Za-z0-9]+)',
+    name: 'preview',
+    component: () => import('@/views/Preview.vue'),
+    meta: {
+      auth: true,
+      adminOnly: false,
+    },
+  },
+  {
     path: '/page-not-found',
     name: '404',
     component: () => import('@/views/404.vue'),

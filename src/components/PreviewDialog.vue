@@ -17,8 +17,17 @@
 
         <v-spacer></v-spacer>
 
-        <template v-if="status !== 'created'">
-          <v-btn class="mx-1" color="primary" text :href="link" target="_blank">
+        <StatusChip v-if="shownStatus" class="mx-2" :status="shownStatus" />
+
+        <template v-if="link">
+          <v-btn
+            class="mx-1"
+            color="primary"
+            text
+            :href="link"
+            :rel="status === 'published' ? 'noopener noreferrer' : 'opener'"
+            target="_blank"
+          >
             {{ status === 'published' ? 'public link' : 'preview link' }}
           </v-btn>
         </template>
@@ -60,6 +69,7 @@
 <script>
 import { mdiClose } from '@mdi/js'
 import { main } from '@/config'
+import previewLink from '@/utils/previewLink'
 import { fetchItemById as fetchAppById } from '@/services/client.apps'
 import { fetchItemById as fetchArticleById } from '@/services/client.articles'
 import { fetchItemById as fetchDatasetById } from '@/services/client.datasets'
@@ -68,6 +78,7 @@ const BaseViewTitle = () => import('@/components/BaseViewTitle')
 const PreviewDialogApp = () => import('@/components/PreviewDialogApp')
 const PreviewDialogArticle = () => import('@/components/PreviewDialogArticle')
 const PreviewDialogDataset = () => import('@/components/PreviewDialogDataset')
+const StatusChip = () => import('@/components/StatusChip')
 
 export default {
   components: {
@@ -75,6 +86,7 @@ export default {
     PreviewDialogApp,
     PreviewDialogArticle,
     PreviewDialogDataset,
+    StatusChip,
   },
   props: {
     contentType: {
@@ -108,21 +120,14 @@ export default {
     msgTitle() {
       return `Preview type: ${this.contentType} ${this.view ? 'view' : 'card'}`
     },
+    shownStatus() {
+      return this.status || (this.item && this.item.status) || ''
+    },
     link() {
-      if (status !== 'created' && this.item) {
-        let link
-        if (this.status === 'published') {
-          link = main.baseURL + `/${this.contentType}/${this.item.slug}`
-        } else {
-          return (
-            'https://preview.icjia.cloud/' +
-            `${this.contentType}/${this.item.slug}`
-          )
-        }
-        return link
-      } else {
-        return ''
-      }
+      if (this.local || !this.item) return ''
+      if (this.status === 'published')
+        return main.baseURL + `/${this.contentType}/${this.item.slug}`
+      return previewLink(this.$router, this.contentType, this.id)
     },
   },
   watch: {

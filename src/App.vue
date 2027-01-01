@@ -65,4 +65,9 @@ export default {
 .wide {
   letter-spacing: 0.05em;
 }
+
+/* what an article's own HTML draws stays inside the article */
+.cleaned-html {
+  contain: paint;
+}
 </style>

@@ -90,7 +90,11 @@ const actions = {
         res = await fetchDatasetById(id)
     }
 
-    commit('SET_ITEM', res.data)
+    // An item being edited carries no status: saving other changes must not
+    // put back a status that someone else has changed since.
+    const item = { ...res.data }
+    delete item.status
+    commit('SET_ITEM', item)
     commit('SET_ITEM_ID', id)
     return res
   },
@@ -134,8 +138,8 @@ const actions = {
     return await updateItem(contentType, state.itemId, getters.itemToPost)
   },
   async uploadFiles({ state }, contentType) {
-    state.filelist.forEach(async (el) => {
+    for (const el of state.filelist) {
       await uploadFile(contentType, el.field, el.file, state.itemId)
-    })
+    }
   },
 }

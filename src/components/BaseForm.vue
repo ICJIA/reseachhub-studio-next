@@ -75,7 +75,8 @@ export default {
   static: {
     msgCreate:
       'You will be able to update or submit this draft later.' +
-      ' When you submit a draft, your submission will get a preview link.' +
+      ' When you submit a draft, your submission will get a preview link' +
+      ' for people with a Studio account.' +
       ' You may publish your submission once approved.',
     msgWarning:
       'You will lose the saved work. Are you sure to proceed and reset?',

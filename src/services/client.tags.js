@@ -3,9 +3,9 @@ import { fetchQueryResult } from './client.utils'
 export { fetchItemsList }
 
 const tagsQuery = `{
-  apps (where: { status: "published" }) { tags }
-  articles (where: { status: "published" }) { tags }
-  datasets (where: { status: "published" }) { tags }
+  apps (filters: { itemStatus: { eq: "published" } }) { tags }
+  articles (filters: { itemStatus: { eq: "published" } }) { tags }
+  datasets (filters: { itemStatus: { eq: "published" } }) { tags }
 }`
 
 /**

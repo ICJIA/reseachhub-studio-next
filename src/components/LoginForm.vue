@@ -78,7 +78,10 @@ export default {
             identifier: this.username,
             password: this.password,
           })
-          .then(() => this.$router.push('/'))
+          .then(() => {
+            const { next } = this.$route.query
+            this.$router.push(/^\/preview\//.test(next) ? next : '/')
+          })
           .catch(() => {
             this.loginError = true
             NProgress.done()

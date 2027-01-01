@@ -15,7 +15,7 @@ export {
  * @param {[String]} args.fields
  */
 const fetchOneById = async ({ contentType, id, fields }) =>
-  await fetchData(contentType)({ params: `id: "${id}"`, fields })
+  await fetchData(contentType)({ params: `documentId: "${id}"`, fields })
 
 /**
  * @param {Object} args
@@ -24,7 +24,7 @@ const fetchOneById = async ({ contentType, id, fields }) =>
  */
 const fetchListByStatus = async ({ contentType, fields, status }) => {
   const res = await fetchData(contentType)({
-    params: `where: { status: "${status}" }`,
+    params: `filters: { itemStatus: { eq: "${status}" } }`,
     fields,
   })
 
@@ -68,6 +68,6 @@ const fetchQueryResult =
  */
 const healthCheck = async (timeout = 2000) =>
   await client
-    .head(`/`, { timeout })
-    .then((res) => res.status === 200)
+    .head('/_health', { timeout })
+    .then((res) => res.status === 200 || res.status === 204)
     .catch(() => false)

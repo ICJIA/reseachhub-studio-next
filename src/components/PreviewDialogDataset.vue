@@ -3,17 +3,19 @@
     <DatasetView
       v-if="view"
       :downloader="nodownloader"
-      :item="item"
+      :item="safe"
       :preview="true"
     />
 
     <v-col v-else cols="12" md="6">
-      <DatasetCard :item="item" :preview="true" />
+      <DatasetCard :item="safe" :preview="true" />
     </v-col>
   </v-col>
 </template>
 
 <script>
+import safeItem from '@/utils/safeItem'
+
 const DatasetCard = () => import('researchhub-lib').then((m) => m.DatasetCard)
 const DatasetView = () => import('researchhub-lib').then((m) => m.DatasetView)
 
@@ -28,6 +30,11 @@ export default {
       default: null,
     },
     view: Boolean,
+  },
+  computed: {
+    safe() {
+      return safeItem(this.item)
+    },
   },
   methods: {
     nodownloader() {
