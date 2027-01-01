@@ -25,7 +25,7 @@
             color="primary"
             text
             :href="link"
-            rel="opener"
+            :rel="status === 'published' ? 'noopener noreferrer' : 'opener'"
             target="_blank"
           >
             {{ status === 'published' ? 'public link' : 'preview link' }}

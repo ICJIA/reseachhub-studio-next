@@ -19,6 +19,10 @@ Works only with the Research Hub API on Strapi 5. Do not publish it before the A
 - Only the fields that a content type has are saved, because Strapi 5 refuses any other.
 - The files of an item are uploaded before the item is saved, not at the same time.
 
+### Security
+
+- Scripts, event handlers, forms, frames and script links in an item are taken out before a preview or the editor shows it (DOMPurify). Before, an author could have run a script in the session of whoever opened the item.
+
 ### Removed
 
 - Links to `preview.icjia.cloud`. It reads the API without signing in, and unpublished items are no longer public.

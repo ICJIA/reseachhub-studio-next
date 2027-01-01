@@ -4,14 +4,14 @@
       v-if="view"
       id="article-view"
       :downloader="nodownloader"
-      :item="item"
+      :item="safe"
       :preview="true"
     />
 
     <v-col v-else class="mx-auto mt-6 px-0" cols="12" sm="10" lg="8" xl="7">
       <ArticleCard
         :horizontal="$vuetify.breakpoint.smAndUp"
-        :item="item"
+        :item="safe"
         :preview="true"
       />
     </v-col>
@@ -19,8 +19,10 @@
 </template>
 
 <script>
+import safeItem from '@/utils/safeItem'
+
 const ArticleCard = () => import('researchhub-lib').then((m) => m.ArticleCard)
-const ArticleView = () => import('researchhub-lib').then((m) => m.ArticleView)
+const ArticleView = () => import('@/components/SafeArticleView')
 
 export default {
   components: {
@@ -33,6 +35,11 @@ export default {
       default: null,
     },
     view: Boolean,
+  },
+  computed: {
+    safe() {
+      return safeItem(this.item)
+    },
   },
   methods: {
     nodownloader() {
