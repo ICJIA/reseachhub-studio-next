@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased] - 2027-01-01: Strapi 5
+
+Works only with the Research Hub API on Strapi 5. Do not publish it before the API has moved.
+
+### Added
+
+- Every item in a list and in a preview says in words whether the public can see it: "Unpublished: in progress", "Unpublished: waiting for review" or "Published".
+- Previews have their own page in Studio (`/preview/<type>/<id>`). Whoever opens the link signs in first and is then taken to the item.
+
+### Changed
+
+- All requests use the Strapi 5 API: `/api/...` addresses, `{ data }` bodies, `documentId`, `filters`, and `itemStatus` for the status field.
+- Only the fields that a content type has are saved, because Strapi 5 refuses any other.
+- The files of an item are uploaded before the item is saved, not at the same time.
+
+### Removed
+
+- Links to `preview.icjia.cloud`. It reads the API without signing in, and unpublished items are no longer public.
+
 ## [Unreleased] - 2026-08-19
 
 ### Added

@@ -1,6 +1,17 @@
 export { baseFields, appFields, articleFields, datasetFields }
 
-const baseFields = ['_id', 'title', 'slug', 'date']
+// Strapi 5 calls an item's lasting id documentId, and its own admin needs the
+// word "status", so there the field is itemStatus. Studio keeps its own names.
+const baseFields = [
+  '_id: documentId',
+  'title',
+  'slug',
+  'date',
+  'status: itemStatus',
+]
+
+const publishedLinks = (name) =>
+  `${name} (sort: "date:desc", filters: { itemStatus: { eq: "published" } }) { _id: documentId title slug }`
 
 const appFields = [
   ...baseFields,
@@ -13,8 +24,8 @@ const appFields = [
   'url',
   'citation',
   'funding',
-  'articles (sort: "date:desc", where: { status: "published" }) { _id title slug }',
-  'datasets (sort: "date:desc", where: { status: "published" }) { _id title slug }',
+  publishedLinks('articles'),
+  publishedLinks('datasets'),
 ]
 
 const articleFields = [
@@ -34,8 +45,8 @@ const articleFields = [
   'mainfiletype',
   'mainfile { name url }',
   'extrafile { name url }',
-  'apps (sort: "date:desc", where: { status: "published" }) { _id title slug }',
-  'datasets (sort: "date:desc", where: { status: "published" }) { _id title slug }',
+  publishedLinks('apps'),
+  publishedLinks('datasets'),
 ]
 
 const datasetFields = [
@@ -53,6 +64,6 @@ const datasetFields = [
   'citation',
   'funding',
   'datafile { name url }',
-  'apps (sort: "date:desc", where: { status: "published" }) { _id title slug } ',
-  'articles (sort: "date:desc", where: { status: "published" }) { _id title slug } ',
+  publishedLinks('apps'),
+  publishedLinks('articles'),
 ]

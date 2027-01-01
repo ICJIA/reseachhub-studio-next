@@ -24,6 +24,10 @@
     >
       <template #item.date="{ item }">{{ item.date.slice(0, 10) }}</template>
 
+      <template #item.status="{ item }">
+        <StatusChip :status="item.status" />
+      </template>
+
       <template #item.action="{ item }">
         <div class="d-flex justify-end">
           <PreviewDialog
@@ -91,12 +95,15 @@ import {
   mdiPencil,
 } from '@mdi/js'
 import { main } from '@/config'
+import previewLink from '@/utils/previewLink'
 
 const PreviewDialog = () => import('@/components/PreviewDialog')
+const StatusChip = () => import('@/components/StatusChip')
 
 export default {
   components: {
     PreviewDialog,
+    StatusChip,
   },
   props: {
     contentType: {
@@ -233,11 +240,12 @@ export default {
         })
       }
     },
-    async updateToSubmitted({ _id: id, title, slug }) {
+    async updateToSubmitted({ _id: id, title }) {
       const res = await this.dispatchAction('updateItemToSubmitted', { id })
       const msgSuccess =
         `Status updated to "submitted": ${title}\n\n` +
-        `Preview link: https://preview.icjia.cloud/${this.contentType}/${slug}`
+        `Preview link (for people with a Studio account): ` +
+        previewLink(this.$router, this.contentType, id)
       const msgFailure = `Failed to update status: ${title}`
 
       this.handleUpdate(res, msgSuccess, msgFailure)
@@ -254,6 +262,11 @@ export default {
         text: 'Title',
         align: 'left',
         value: 'title',
+      },
+      {
+        text: 'Status',
+        align: 'left',
+        value: 'status',
       },
       {
         text: 'Actions',

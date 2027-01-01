@@ -2,7 +2,7 @@ import { fetchQueryResult } from './client.utils'
 
 export { fetchItemsList }
 
-const authorQuery = `{ articles (where: { status: "published" }) { authors } }`
+const authorQuery = `{ articles (filters: { itemStatus: { eq: "published" } }) { authors } }`
 /**
  * Fetch a list of unique tags in published items.
  */

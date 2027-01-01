@@ -11,15 +11,23 @@ export { login, loginUsingToken, logout }
 const login = ({ identifier, password }) =>
   new Promise((resolve, reject) => {
     client
-      .post(`${apiBaseURL}/auth/local`, {
+      .post(`${apiBaseURL}/api/auth/local`, {
         identifier,
         password,
       })
+      .then(async (res) => {
+        // the answer to signing in does not say which role a person has
+        const { jwt } = res.data
+        const me = await client.get(
+          `${apiBaseURL}/api/users/me?populate=role`,
+          { headers: { Authorization: `Bearer ${jwt}` } }
+        )
+        if (!me.data.role) throw new Error('No role in Studio')
+        loginUsingToken(jwt)
+        return { ...res, data: { jwt, user: me.data } }
+      })
       .then(
-        (res) => {
-          loginUsingToken(res.data.jwt)
-          resolve(res)
-        },
+        (res) => resolve(res),
         (error) => reject(error)
       )
   })

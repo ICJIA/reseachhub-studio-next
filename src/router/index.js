@@ -30,7 +30,12 @@ router.beforeEach((to, from, next) => {
         next()
       }
     } else {
-      next('/login')
+      // after signing in, a person goes on to the preview they were sent
+      next(
+        to.name === 'preview'
+          ? { path: '/login', query: { next: to.path } }
+          : '/login'
+      )
     }
   } else if (auth.isLoggedIn) {
     next('/')
