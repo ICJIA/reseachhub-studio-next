@@ -1,11 +1,14 @@
 import cleanHtml from './cleanHtml'
 
+const missing = (value) => value === null || value === undefined
+
 /**
  * An address that can be opened without running anything.
  * @param {String} url
  */
 const safeUrl = (url) => {
-  if (typeof url !== 'string') return url
+  if (missing(url)) return url
+  if (typeof url !== 'string') return ''
   // browsers ignore spaces and control characters in front of and in a scheme
   // eslint-disable-next-line no-control-regex
   const scheme = /^([^/?#]*?):/.exec(url.replace(/[\u0000-\u0020]/g, ''))
@@ -14,8 +17,14 @@ const safeUrl = (url) => {
 
 const withSafeUrl = (list) =>
   Array.isArray(list)
-    ? list.map((el) => (el && el.url ? { ...el, url: safeUrl(el.url) } : el))
-    : list
+    ? list.map((el) =>
+        el && typeof el === 'object' && 'url' in el
+          ? { ...el, url: safeUrl(el.url) }
+          : el
+      )
+    : missing(list)
+    ? list
+    : []
 
 const withCleanCells = (list) =>
   Array.isArray(list)
@@ -28,7 +37,9 @@ const withCleanCells = (list) =>
           {}
         )
       )
-    : list
+    : missing(list)
+    ? list
+    : []
 
 /**
  * A copy of an item for showing only, never for saving. The text of an article
