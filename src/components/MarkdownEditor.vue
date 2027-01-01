@@ -29,6 +29,7 @@
       <div
         id="preview"
         ref="myPreview"
+        class="cleaned-html"
         @scroll="syncScrollPreview"
         v-html="compiledMarkdown"
       ></div>

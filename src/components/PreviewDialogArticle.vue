@@ -3,6 +3,7 @@
     <ArticleView
       v-if="view"
       id="article-view"
+      class="cleaned-html"
       :downloader="nodownloader"
       :item="safe"
       :preview="true"
