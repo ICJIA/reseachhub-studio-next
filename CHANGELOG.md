@@ -4,9 +4,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased] - 2027-01-01: Strapi 5
+## [1.2.0] - 2027-01-01: Strapi 5
 
-Works only with the Research Hub API on Strapi 5. Do not publish it before the API has moved.
+Studio reads and writes the Research Hub on its new Strapi 5 server, `researchhub5.icjia-api.cloud`, the one the public site reads.
 
 ### Added
 

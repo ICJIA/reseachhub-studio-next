@@ -1,6 +1,6 @@
 module.exports = {
   apiBaseURL:
-    process.env.VUE_APP_API_BASE_URL || 'https://researchhub.icjia-api.cloud',
+    process.env.VUE_APP_API_BASE_URL || 'https://researchhub5.icjia-api.cloud',
   github: 'https://github.com/icjia/researchhub-studio',
   main: {
     baseURL:
